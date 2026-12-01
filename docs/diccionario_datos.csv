@@ -1,0 +1,18 @@
+﻿variable,tipo,descripcion,origen,uso
+Customer_ID,string,Identificador seudónimo del cliente (CLI_001..CLI_440),Derivada,Trazabilidad
+Channel,int,"Canal de venta codificado: 1 = HoReCa, 2 = Retail",Original,Contraste
+Region,int,"Región: 1 = Lisboa, 2 = Oporto, 3 = Otra",Original,Contraste
+Fresh,int (u.m.),Gasto anual en productos frescos,Original,Input clustering
+Milk,int (u.m.),Gasto anual en lácteos,Original,Input clustering
+Grocery,int (u.m.),Gasto anual en abarrotes,Original,Input clustering
+Frozen,int (u.m.),Gasto anual en congelados,Original,Input clustering
+Detergents_Paper,int (u.m.),Gasto anual en detergentes y papel,Original,Input clustering
+Delicassen,int (u.m.),Gasto anual en delicatessen (errata del nombre original),Original,Input clustering
+Channel_label / Region_label,category,Etiqueta legible de Channel / Region,Derivada,Reportes
+log_<categoría>,float,log1p del gasto anual,Derivada,EDA / modelo
+sc_<categoría>,float,log1p escalado con RobustScaler,Derivada,Input final del modelo
+Total_Spend,int (u.m.),Suma del gasto en las 6 categorías,Derivada,EDA / logística
+share_<categoría>,float [0-1],Participación de la categoría en el gasto total del cliente,Derivada,Mix de compra
+outlier_multi,bool,"True si el cliente es atípico (Tukey, log) en ≥2 categorías",Derivada,Control de calidad
+n_categorias_atipicas,int,N° de categorías en que el cliente es atípico (log),Derivada,Control de calidad
+ch_* / reg_*,"int {0,1}",Codificación one-hot de canal y región,Derivada,Contraste de segmentos
